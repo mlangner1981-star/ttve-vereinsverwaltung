@@ -1,7 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
-import { getStorage } from "firebase/storage";
 
 // Diese Werte bekommst du in der Firebase-Konsole unter:
 // Projekteinstellungen (Zahnrad) → Allgemein → "Deine Apps" → Web-App → SDK-Konfiguration
@@ -21,13 +20,11 @@ export const configIsMissing = !firebaseConfig.apiKey;
 let app = null;
 let db = null;
 let auth = null;
-let storage = null;
 
 if (!configIsMissing) {
   app = initializeApp(firebaseConfig);
   db = getFirestore(app);
   auth = getAuth(app);
-  storage = getStorage(app);
 }
 
-export { db, auth, storage };
+export { db, auth };
