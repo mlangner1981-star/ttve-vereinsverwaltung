@@ -30,6 +30,7 @@ import {
   ShieldCheck,
   ChevronDown,
   ExternalLink,
+  Search,
   CreditCard,
   ChevronLeft,
   UploadCloud,
@@ -281,11 +282,19 @@ export default function VereinsApp() {
   }, [members]);
 
   const [memberFilter, setMemberFilter] = useState("alle"); // alle | bezahlt | offen
+  const [memberSearch, setMemberSearch] = useState("");
   const filteredMembers = useMemo(() => {
-    if (memberFilter === "bezahlt") return members.filter((m) => m.beitragBezahlt);
-    if (memberFilter === "offen") return members.filter((m) => !m.beitragBezahlt);
-    return members;
-  }, [members, memberFilter]);
+    let list = members;
+    if (memberFilter === "bezahlt") list = list.filter((m) => m.beitragBezahlt);
+    if (memberFilter === "offen") list = list.filter((m) => !m.beitragBezahlt);
+    const q = memberSearch.trim().toLowerCase();
+    if (q) {
+      list = list.filter((m) =>
+        [m.name, m.ort, m.strasse, m.email, m.telefon].some((f) => (f || "").toLowerCase().includes(q))
+      );
+    }
+    return list;
+  }, [members, memberFilter, memberSearch]);
 
   // ---------- Vorstand ----------
   const [boardForm, setBoardForm] = useState(null);
@@ -781,6 +790,21 @@ export default function VereinsApp() {
                   className="flex items-center gap-1 text-xs font-bold bg-emerald-700 text-white px-3 py-2 rounded-lg"
                 >
                   <Plus size={14} /> Neu
+                </button>
+              )}
+            </div>
+
+            <div className="relative">
+              <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+              <input
+                value={memberSearch}
+                onChange={(e) => setMemberSearch(e.target.value)}
+                placeholder="Name, Ort, E-Mail oder Telefon suchen…"
+                className="w-full rounded-lg border border-stone-300 bg-white pl-9 pr-9 py-2.5 text-sm"
+              />
+              {memberSearch && (
+                <button onClick={() => setMemberSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600">
+                  <X size={15} />
                 </button>
               )}
             </div>
