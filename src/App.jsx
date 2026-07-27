@@ -616,26 +616,25 @@ export default function VereinsApp() {
       )}
 
       <header className="bg-emerald-900 text-white px-5 pt-5 pb-4">
-        <div className="max-w-3xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <img src={LOGO_DATA_URI} alt="TVE Logo" className="w-9 h-9 rounded-full bg-white p-0.5" />
-            <div>
-              <div className="font-black uppercase tracking-tight leading-none">Vereinsverwaltung</div>
-              <div className="text-emerald-300 text-[11px]">{authUser.email}</div>
+        <div className="max-w-3xl mx-auto">
+          <div className="flex items-center gap-2.5 mb-3">
+            <img src={LOGO_DATA_URI} alt="TVE Logo" className="w-9 h-9 rounded-full bg-white p-0.5 flex-shrink-0" />
+            <div className="min-w-0">
+              <div className="font-black uppercase tracking-tight leading-none truncate">Vereinsverwaltung</div>
+              <div className="text-emerald-300 text-[11px] truncate">{authUser.email}</div>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="grid grid-cols-2 gap-2">
             <a
               href="https://ttve-einsatzplan-1wxq.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              title="Zum Einsatzplan"
-              className="flex items-center gap-1 text-xs font-bold px-2.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600"
+              className="flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-600"
             >
-              <ExternalLink size={14} /> Einsatzplan
+              <ExternalLink size={14} /> Zum Einsatzplan
             </a>
-            <button onClick={handleLogout} className="p-2 rounded-lg bg-emerald-700">
-              <LogOut size={16} />
+            <button onClick={handleLogout} className="flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-600">
+              <LogOut size={14} /> Abmelden
             </button>
           </div>
         </div>
