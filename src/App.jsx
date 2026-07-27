@@ -624,9 +624,20 @@ export default function VereinsApp() {
               <div className="text-emerald-300 text-[11px]">{authUser.email}</div>
             </div>
           </div>
-          <button onClick={handleLogout} className="p-2 rounded-lg bg-emerald-700">
-            <LogOut size={16} />
-          </button>
+          <div className="flex items-center gap-2">
+            <a
+              href="https://ttve-einsatzplan-1wxq.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Zum Einsatzplan"
+              className="flex items-center gap-1 text-xs font-bold px-2.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600"
+            >
+              <ExternalLink size={14} /> Einsatzplan
+            </a>
+            <button onClick={handleLogout} className="p-2 rounded-lg bg-emerald-700">
+              <LogOut size={16} />
+            </button>
+          </div>
         </div>
         <div className="max-w-3xl mx-auto grid grid-cols-3 gap-1 bg-emerald-800 rounded-lg p-1 mt-4">
           {[
